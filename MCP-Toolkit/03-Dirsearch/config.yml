@@ -1,0 +1,50 @@
+name: dirsearch-mcp
+version: "1.0.0"
+description: Dirsearch MCP Server - 目录扫描和 403 绕过工具
+
+# MCP 服务器配置
+mcp:
+  # 服务器名称
+  server_name: Dirsearch-MCP
+
+  # SSE 服务器地址
+  base_url: http://127.0.0.1:16183
+
+# Dirsearch 配置
+dirsearch:
+  # 主程序路径
+  main_script: dirsearch.py
+
+  # 403 绕过脚本
+  bypass_script: single_403pass.py
+
+  # 报告输出目录
+  reports_dir: reports
+
+  # 字典目录
+  wordlists_dir: db
+
+  # 默认扫描参数
+  default:
+    # 线程数
+    threads: 10
+
+    # 超时时间（秒）
+    timeout: 10
+
+    # 最大递归深度
+    max_recursion_depth: 0
+
+    # 默认文件扩展名
+    extensions: php,asp,aspx,jsp,html,htm
+
+# 日志配置
+logging:
+  # 日志级别：DEBUG, INFO, WARNING, ERROR
+  level: INFO
+
+  # 是否输出到控制台
+  console: true
+
+  # 日志文件路径
+  file: logs/dirsearch_mcp.log

@@ -1,0 +1,15 @@
+version: 0.7
+user_agent: ""
+app:
+  miit_api: ''
+api:
+  api: ':31000'
+  mcp: 'http://localhost:8081'
+cookies:
+  aiqicha: '你的爱企查Cookie'
+  tianyancha: '你的天眼查Cookie'
+  tycid: '你的天眼查用户ID'
+  auth_token: '你的天眼查JWT Token'
+  tyc_api_token: ''
+  risk_bird: ''
+  qimai: ''

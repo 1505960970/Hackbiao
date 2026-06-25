@@ -1,0 +1,17 @@
+# FOFA API 配置文件（模板）
+# 复制此文件为 config.yml 并填入你的信息
+
+# FOFA 账号邮箱
+email: "your_email@example.com"
+
+# FOFA API Key
+api_key: "your_api_key_here"
+
+# API 地址
+base_url: "https://fofoapi.com/api/v1"
+
+# 请求超时时间（秒）
+timeout: 30
+
+# 最大返回结果数
+max_results: 10000

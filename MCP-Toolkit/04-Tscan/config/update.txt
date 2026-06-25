@@ -1,0 +1,28 @@
+3.1^3.3.3^1.3.2^紧急修复v3.3.2前端Bug导致的项目管理和高级设置无法保存的问题。
+[*] 更新后如出现项目数据丢失，可在硬盘中检索config.db文件，拷贝到当前config目录下。
+1、完善水洞检测功能，测试项增加至64个，支持SQL注入等检测
+2、增加js.map源码还原功能(DumpAll功能) @Anthony @小船儿。
+3、水洞检测功能增加Html格式报告导出 @benbenbendang
+4、项目管理和高级设置前端bug @寻 @J-0k3r @Clam0428 @WenGuiO
+5、Repeater功能发送Post数据包存在问题 @。
+6、完善离线认证和key校验机制 @28733 @Ph@nt0m
+7、Win的快捷启动提示报错 @初心未变 @如沐清风
+8、Jwt解码功能增加延长exp等功能 @chixiao
+9、快捷启动自定义CMD工具优化 @ChineseBoysGZ
+10、DumpAll文件增加自动敏感信息扫描
+
+[*] 命令行：在cmd中执行TscanPlus -h查看帮助（和TscanClient基本一致）
+[*] MCP使用：命令行(-mcp 参数启动)、图形化(AI辅助——启动MCP服务)
+^【无影需升级到v3.2.2之后才能使用最新Poc】
+01. 思源笔记-CheckAuth-中间件认证绕过-CVE-2026-54069
+02. 孚盟云CRM-AjaxCustomizeReport.ashx-SQL注入漏洞
+03. 时空用友-agent_worksdel-接口-SQL-注入漏洞
+04. 飞牛私有云fnOS-app-center-static-任意文件读取漏洞
+05. 天锐绿盾审批系统-editConfigVal-反序列化漏洞
+06. DataEase-2.10.10-JWT认证绕过-CVE-2025-49001
+07. Dozzle-服务端请求伪造漏洞-CVE-2026-45298
+08. Gitea-Container-Registry-未授权访问私有镜像-CVE-2026-27771
+09. Joomla!-JCE-extension-未授权文件上传致RCE-CVE-2026-48907
+10. Langflow-=-1.8.4-文件上传路径遍历致-RCE-CVE-2026-5027
+11. LiteLLM-代理API密钥校验SQL注入-CVE-2026-42208
+12. Milvus-Metrics-API-未授权访问-CVE-2026-26190

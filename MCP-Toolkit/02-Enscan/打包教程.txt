@@ -1,0 +1,83 @@
+﻿ENScan_GO 源码编译打包教程（修复 Bug 版）
+==========================================
+
+一、环境准备
+------------
+1. 安装 Go 语言（1.18+）
+   下载地址：https://go.dev/dl/
+   安装后验证：go version
+
+2. 安装 Git
+   下载地址：https://git-scm.com/
+
+二、获取源码
+------------
+git clone https://github.com/wgpsec/ENScan_GO.git
+cd ENScan_GO
+
+或直接下载 ZIP 解压到本地。
+
+三、下载依赖
+------------
+go mod tidy
+
+四、修复已知 Bug（共 3 处）
+---------------------------
+
+Bug 1：天眼查页面结构变化导致空数组 panic
+文件：internal/tianyancha/tianyancha.go
+原因：enInfoD[0] 未检查数组长度，当天眼查页面 DOM 结构变化时直接 panic。
+修复：在第 124 行附近，添加 len(enInfoD) > 0 检查。
+
+Bug 2：MCP invest/depth 参数类型不匹配导致返回 null
+文件：runner/api.go
+原因：MCP 工具定义 invest 和 depth 为 WithString，但 webOp 结构体用 float64/int 类型，JSON 反序列化失败。
+修复：将 webOp 中的 invest/depth 改为 interface{}，并添加 GetInvest()/GetDepth() 转换方法。
+
+Bug 3：MCP list 返回 null
+文件：runner/mcpServer.go
+原因：InfoPage.List 为空时 JSON 序列化为 null，前端无法处理。
+修复：在序列化前，空值时初始化为空数组 []map[string]string{}。
+
+五、编译
+--------
+Windows amd64：
+  set GOOS=windows
+  set GOARCH=amd64
+  go build -o enscan.exe
+
+Linux：
+  GOOS=linux GOARCH=amd64 go build -o enscan
+
+六、配置使用
+------------
+1. 将编译好的 enscan.exe 放到目标目录
+2. 创建 config.yaml，填入 Cookie：
+   - cookies.tianyancha：天眼查完整 Cookie
+   - cookies.aiqicha：爱企查完整 Cookie
+   - cookies.auth_token：天眼查 auth_token
+   - cookies.tycid：天眼查用户 ID
+3. 以 MCP 模式启动：enscan.exe -mcp
+4. Trae IDE 的 mcp.json 中配置连接 http://localhost:8080/sse
+
+七、MCP 工具调用参数说明
+------------------------
+name    string  查询关键词，如"亚信安全"
+type    string  数据源：tyc(天眼查)、aqc(爱企查)、rb(企查宝)
+filed   string  查询字段：icp、invest、partner、app 等
+invest  float64 投资比例过滤，如 50 表示 >=50%
+depth   int     递归查询层级，如 1
+page    string  分页页码
+
+八、自动化启动配置
+------------------
+1. 创建 start-enscan.vbs：
+   Set ws = CreateObject("WScript.Shell")
+   ws.Run "enscan.exe -mcp", 0, False
+
+2. 添加开机自启注册表项：
+   HKCU\Software\Microsoft\Windows\CurrentVersion\Run\EnscanMCP
+   值：wscript.exe "路径\start-enscan.vbs"
+
+3. 配置完成后，Windows 登录即自动启动 enscan MCP 服务，
+   Trae IDE 打开后自动连接，无需手动操作。

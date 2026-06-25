@@ -1,0 +1,138 @@
+{
+  "name": "dirsearch-mcp",
+  "version": "1.0.0",
+  "description": "Dirsearch MCP Server - 目录扫描和 403 绕过工具",
+  "author": "Hackbiao",
+  "license": "GPL-2.0",
+  "homepage": "https://github.com/maurosoria/dirsearch",
+  "tools": [
+    {
+      "name": "dir_scan",
+      "description": "执行目录扫描，支持 403 绕过、JS 查找、指纹识别",
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "目标 URL，如 http://example.com",
+          "required": true
+        },
+        "enable_bypass": {
+          "type": "boolean",
+          "description": "是否启用 403 绕过",
+          "default": false
+        },
+        "enable_jsfind": {
+          "type": "boolean",
+          "description": "是否启用 JS 查找",
+          "default": false
+        },
+        "enable_fingerprint": {
+          "type": "boolean",
+          "description": "是否启用指纹识别",
+          "default": false
+        },
+        "threads": {
+          "type": "integer",
+          "description": "线程数",
+          "default": 10
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "超时时间（秒）",
+          "default": 10
+        },
+        "extensions": {
+          "type": "string",
+          "description": "文件扩展名，如 php,asp,aspx,jsp",
+          "default": ""
+        },
+        "wordlist": {
+          "type": "string",
+          "description": "自定义字典路径",
+          "default": ""
+        },
+        "max_recursion_depth": {
+          "type": "integer",
+          "description": "最大递归深度",
+          "default": 0
+        },
+        "user_agent": {
+          "type": "string",
+          "description": "自定义 User-Agent",
+          "default": ""
+        },
+        "headers": {
+          "type": "string",
+          "description": "自定义请求头（JSON 格式）",
+          "default": ""
+        },
+        "proxy": {
+          "type": "string",
+          "description": "代理地址，如 http://127.0.0.1:8080",
+          "default": ""
+        }
+      }
+    },
+    {
+      "name": "bypass_403",
+      "description": "对单个路径进行 403 绕过",
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "目标 URL，如 http://example.com",
+          "required": true
+        },
+        "path": {
+          "type": "string",
+          "description": "要绕过的路径，如 /admin、/api",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "dir_scan_with_bypass",
+      "description": "执行目录扫描并自动对 403 路径进行绕过",
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "目标 URL",
+          "required": true
+        },
+        "threads": {
+          "type": "integer",
+          "description": "线程数",
+          "default": 10
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "超时时间（秒）",
+          "default": 10
+        },
+        "extensions": {
+          "type": "string",
+          "description": "文件扩展名",
+          "default": ""
+        },
+        "wordlist": {
+          "type": "string",
+          "description": "自定义字典路径",
+          "default": ""
+        }
+      }
+    },
+    {
+      "name": "get_available_wordlists",
+      "description": "获取可用的字典列表",
+      "parameters": {}
+    },
+    {
+      "name": "check_dirsearch_status",
+      "description": "检查 Dirsearch 工具状态",
+      "parameters": {}
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.7",
+    "mcp": ">=0.9.0",
+    "fastmcp": ">=0.1.0"
+  }
+}

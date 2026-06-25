@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Sensitive configs (包含 API Key/Cookie)
+02-Enscan/config.yaml
+05-FOFA/config.yml
+01-ICP/deadpool/config.toml
+
+# Large binaries (>50MB)
+04-Tscan/TscanPlus_Win_Amd64.exe
+01-ICP/icpApi.exe
+01-ICP/deadpool/deadpool_1.5_windows_amd64.exe
+03-Dirsearch/ehole/ehole.exe
+
+# Runtime data
+*.db
+*.gob
+lastData.txt
+proxy_list.txt
+reports/
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# TscanPlus license
+04-Tscan/config/License.lic
+04-Tscan/config/License.lic.bak
+
+# Zip archives
+*.zip
+
+# OS
+Thumbs.db
+Desktop.ini

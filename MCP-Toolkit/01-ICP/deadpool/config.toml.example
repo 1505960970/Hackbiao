@@ -1,0 +1,18 @@
+# Deadpool 代理池配置（模板）
+# 复制此文件为 config.toml 并填入你的配置
+
+[source.fofa]
+switch = "open"
+api_key = "your_fofa_api_key"
+email = "your_email"
+interval = 300
+
+[source.quake]
+switch = "close"
+
+[source.hunter]
+switch = "close"
+
+[proxy]
+listen = "127.0.0.1:10086"
+check_url = "https://www.baidu.com/robots.txt"
